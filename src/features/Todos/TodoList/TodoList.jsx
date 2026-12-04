@@ -4,8 +4,7 @@ import {useMemo} from 'react';
 function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter}) {
     const filteredTodoList = useMemo(() => {
     
-         console.log(`Recalculating filtered todos (v${dataVersion}) - Status: ${statusFilter}`);
-    // Remember to remove this console.log before submission once you have completed this assignment.
+     
     
         let filteredTodos;
     switch (statusFilter) {
