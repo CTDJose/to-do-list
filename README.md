@@ -70,7 +70,7 @@ Navigation buttons have a effect when you hover. Todos in the list, checkbox and
 of the buttons have a normal design. 
 
 ## Future Improvements
-More custom buttons and enter fields. 
+Custom enter fields. 
 
 ## License Information
 This project uses third-party libraries and dependencies, including React, Vite, and React Router. Each dependency is distributed under its respective software license.
