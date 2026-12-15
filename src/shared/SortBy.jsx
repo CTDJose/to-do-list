@@ -1,3 +1,4 @@
+
 const VALID_SORT_FIELDS = ["createdAt", "title"];
 const VALID_SORT_DIRECTIONS = ["asc", "desc"];
 
@@ -15,50 +16,50 @@ function SortBy({
     ? sortDirection
     : "desc";
 
-  const handleSortByChange = (event) => {
+  function handleSortByChange(event) {
     const value = event.target.value;
 
     if (VALID_SORT_FIELDS.includes(value)) {
       onSortByChange(value);
     }
-  };
+  }
 
-  const handleSortDirectionChange = (event) => {
+  function handleSortDirectionChange(event) {
     const value = event.target.value;
 
     if (VALID_SORT_DIRECTIONS.includes(value)) {
       onSortDirectionChange(value);
     }
-  };
+  }
 
   return (
-    <>
-      <label htmlFor="sortBy">
-        Sort by
-      </label>
+    <div className="sort-controls">
+      <div>
+        <label htmlFor="sortBy">Sort by:</label>
 
-      <select
-        id="sortBy"
-        value={safeSortBy}
-        onChange={handleSortByChange}
-      >
-        <option value="createdAt">Created At</option>
-        <option value="title">Title</option>
-      </select>
+        <select
+          id="sortBy"
+          value={safeSortBy}
+          onChange={handleSortByChange}
+        >
+          <option value="createdAt">Created At</option>
+          <option value="title">Title</option>
+        </select>
+      </div>
 
-      <label htmlFor="sortDirection">
-        Order
-      </label>
+      <div>
+        <label htmlFor="sortDirection">Order:</label>
 
-      <select
-        id="sortDirection"
-        value={safeSortDirection}
-        onChange={handleSortDirectionChange}
-      >
-        <option value="desc">Descending</option>
-        <option value="asc">Ascending</option>
-      </select>
-    </>
+        <select
+          id="sortDirection"
+          value={safeSortDirection}
+          onChange={handleSortDirectionChange}
+        >
+          <option value="desc">Descending</option>
+          <option value="asc">Ascending</option>
+        </select>
+      </div>
+    </div>
   );
 }
 

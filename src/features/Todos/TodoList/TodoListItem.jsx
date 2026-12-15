@@ -1,3 +1,4 @@
+//TodoListItem.jsx
 import { useState } from 'react';
 import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
 import {
@@ -88,23 +89,29 @@ function TodoListItem({
               </p>
             )}
 
-            <button type="button" onClick={handleCancel}>
-              Cancel
-            </button>
+           <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={handleCancel}
+          >
+            Cancel
+          </button>
 
-            <button
-              type="submit"
-              disabled={!isValidTodoTitle(workingTitle)}
-            >
-              Update
-            </button>
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={!isValidTodoTitle(workingTitle)}
+          >
+            Update
+          </button>
 
-            <button
-              type="button"
-              onClick={() => onDeleteTodo(todo.id)}
-            >
-              Delete
-            </button>
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={() => onDeleteTodo(todo.id)}
+          >
+            Delete
+          </button>
           </>
         ) : (
           <div className={styles.todoNCheckboxformat}>

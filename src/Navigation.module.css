@@ -1,3 +1,4 @@
+/*Navigation.module.css*/
 .classname {
     color: var(--text);
     
@@ -23,4 +24,54 @@
 }
 .boxNavLinkBorder:hover {
      transform: scale(1.15);
+}
+
+
+/* Tablet responsive navigation */
+@media screen and (max-width: 1024px) {
+    .formatOfNav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .boxNavLinkBorder {
+        padding: 7px;
+    }
+}
+
+/* Mobile responsive navigation */
+@media screen and (max-width: 768px) {
+    .formatOfNav {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .navigationLinkColorStyle {
+        display: block;
+        text-align: center;
+    }
+
+    .boxNavLinkBorder {
+        display: block;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .boxNavLinkBorder:hover {
+        transform: none;
+    }
+}
+
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+    .formatOfNav {
+        gap: 8px;
+    }
+
+    .boxNavLinkBorder {
+        padding: 10px;
+    }
 }
