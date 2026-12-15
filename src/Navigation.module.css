@@ -1,0 +1,26 @@
+.classname {
+    color: var(--text);
+    
+}
+.formatOfNav {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    padding: 0;
+    color: inherit;
+    
+}
+.navigationLinkColorStyle {
+    color: inherit;
+   
+}
+.boxNavLinkBorder {
+    display: inline-block;
+    border: 2px solid;
+    padding: 5px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+.boxNavLinkBorder:hover {
+     transform: scale(1.15);
+}

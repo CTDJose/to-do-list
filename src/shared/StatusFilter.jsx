@@ -1,24 +1,34 @@
-//StatusFilter.jsx
-import { useSearchParams } from 'react-router';
+import { useSearchParams } from "react-router";
+
+const VALID_STATUSES = ["all", "active", "completed"];
 
 function StatusFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const currentStatus = searchParams.get('status') || 'all';
+
+  const requestedStatus = searchParams.get("status");
+
+  const currentStatus = VALID_STATUSES.includes(requestedStatus)
+    ? requestedStatus
+    : "all";
 
   const handleStatusChange = (status) => {
-    const nextParams = new URLSearchParams(searchParams);
-
-    if (status === 'all') {
-      // Remove status param for 'all' to keep URL clean
-      nextParams.delete('status');
-    } else {
-      nextParams.set('status', status);
+    if (!VALID_STATUSES.includes(status)) {
+      return;
     }
 
-    // Reset pagination when filter changes
-    nextParams.set('page', '0');
-    if (!nextParams.get('limit')) {
-      nextParams.set('limit', '99');
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (status === "all") {
+      nextParams.delete("status");
+    } else {
+      nextParams.set("status", status);
+    }
+
+    // Reset pagination when filter changes.
+    nextParams.set("page", "0");
+
+    if (!nextParams.has("limit")) {
+      nextParams.set("limit", "99");
     }
 
     setSearchParams(nextParams);
@@ -26,15 +36,18 @@ function StatusFilter() {
 
   return (
     <div>
-      <label htmlFor='statusFilter'>Show:</label>
+      <label htmlFor="statusFilter">
+        Show:
+      </label>
+
       <select
-        id='statusFilter'
+        id="statusFilter"
         value={currentStatus}
-        onChange={(e) => handleStatusChange(e.target.value)}
+        onChange={(event) => handleStatusChange(event.target.value)}
       >
-        <option value='all'>All Todos</option>
-        <option value='active'>Active Todos</option>
-        <option value='completed'>Completed Todos</option>
+        <option value="all">All Todos</option>
+        <option value="active">Active Todos</option>
+        <option value="completed">Completed Todos</option>
       </select>
     </div>
   );

@@ -1,0 +1,38 @@
+.classname{
+   color: var(--text);
+   font-size: 40px;
+
+}
+.headerFormat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.buttonTrackFormat {
+    width: 50px;
+    height: 30px;
+    border-radius: 100vw ;
+    cursor:pointer ;
+    display: flex;
+    align-items: center;
+}
+.buttonThumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: white;
+   
+    transition: all 0.3s ease;
+}
+.buttonTrackDark {
+     background-color: #A69CC9 ;
+     justify-content: flex-end;
+}
+.buttonTrackLight {
+    background-color:#40396A ;
+    justify-content: flex-start;
+    
+}
+.buttonTrackFormat:hover {
+    box-shadow:  5px 5px 20px var(--sliderShadow);
+}

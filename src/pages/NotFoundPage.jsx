@@ -1,4 +1,3 @@
-//NotFoundPage.jsx
 import {Link} from 'react-router';
 function NotFoundPage () {
     return (

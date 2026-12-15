@@ -1,5 +1,4 @@
-
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
@@ -7,57 +6,86 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
 
   return context;
 }
 
 export function AuthProvider({ children }) {
-  // Restore authentication information after a page refresh
   const [email, setEmail] = useState(
-    () => sessionStorage.getItem('email') || ''
+    () => sessionStorage.getItem("email") || ""
   );
 
   const [token, setToken] = useState(
-    () => sessionStorage.getItem('csrfToken') || ''
+    () => sessionStorage.getItem("csrfToken") || ""
   );
 
   const login = async (userEmail, password) => {
+    // Validate inputs before making the API request.
+    if (
+      typeof userEmail !== "string" ||
+      !userEmail.trim() ||
+      userEmail.trim().length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail.trim())
+    ) {
+      return {
+        success: false,
+        error: "Please enter a valid email address.",
+      };
+    }
+
+    if (
+      typeof password !== "string" ||
+      !password ||
+      password.length > 128
+    ) {
+      return {
+        success: false,
+        error: "Please enter a valid password.",
+      };
+    }
+
     try {
-      const options = {
-        method: 'POST',
+      const res = await fetch("/api/users/logon", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email: userEmail,
+          email: userEmail.trim(),
           password,
         }),
-        credentials: 'include',
-      };
+        credentials: "include",
+      });
 
-      const res = await fetch('/api/users/logon', options);
-      const data = await res.json();
+      // Safely handle responses that are not valid JSON.
+      const data = await res.json().catch(() => ({}));
 
-      if (res.status === 200 && data.email && data.csrfToken) {
+      if (
+        res.ok &&
+        typeof data.email === "string" &&
+        typeof data.csrfToken === "string" &&
+        data.csrfToken.length > 0
+      ) {
         setEmail(data.email);
         setToken(data.csrfToken);
 
-        sessionStorage.setItem('email', data.email);
-        sessionStorage.setItem('csrfToken', data.csrfToken);
+        sessionStorage.setItem("email", data.email);
+        sessionStorage.setItem("csrfToken", data.csrfToken);
 
         return { success: true };
       }
 
       return {
         success: false,
-        error: `Authentication failed: ${data?.message}`,
+        error: "Unable to log in. Please check your credentials and try again.",
       };
-    } catch (error) {
+
+    } catch {
       return {
         success: false,
-        error: 'Network error during login',
+        error: "Unable to connect. Please try again later.",
       };
     }
   };
@@ -65,36 +93,35 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       if (token) {
-        const res = await fetch('/api/users/logoff', {
-          method: 'POST',
+        const res = await fetch("/api/users/logoff", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-Token': token,
+            "Content-Type": "application/json",
+            "X-CSRF-Token": token,
           },
-          credentials: 'include',
+          credentials: "include",
         });
 
         if (!res.ok) {
           return {
             success: false,
-            error: 'Logout request failed',
+            error: "Unable to log out. Please try again.",
           };
         }
       }
 
-      // Clear authentication only after successful logout
-      setEmail('');
-      setToken('');
+      setEmail("");
+      setToken("");
 
-      sessionStorage.removeItem('email');
-      sessionStorage.removeItem('csrfToken');
+      sessionStorage.removeItem("email");
+      sessionStorage.removeItem("csrfToken");
 
       return { success: true };
 
-    } catch (error) {
+    } catch {
       return {
         success: false,
-        error: 'Network error during logout',
+        error: "Unable to connect. Please try again later.",
       };
     }
   };

@@ -1,8 +1,8 @@
-//Header.jsx
 import {useAuth} from '../contexts/AuthContext.jsx'
 import Navigation from './Navigation.jsx'
 import {useNavigate} from 'react-router';
-function Header() {
+import styles from '../Header.module.css'
+function Header({theme, setTheme}) {
     const {isAuthenticated, logout} = useAuth()
     const navigate = useNavigate();
     async function handleLogout() {
@@ -14,13 +14,33 @@ function Header() {
             }
             
         }
+    function handleThemeToggle () {
+        if (theme === "light") 
+        {
+            setTheme("dark");
+        }
+        else {
+            setTheme("light");
+        }
+        
+        
+    }
     return (
         <>
-<h1>Todo List</h1>
+        <div className={styles.headerFormat}>
+<h1 className={styles.classname}>Todo List</h1>
+
+<button onClick={handleThemeToggle} className={`${theme === 'dark' ? styles.buttonTrackDark: styles.buttonTrackLight}
+    ${styles.buttonTrackFormat}`
+}> <span className={styles.buttonThumb} /></button>
+</div>
 <Navigation/>
 {isAuthenticated && (
     <button onClick={handleLogout} >Logout</button>
 )}
+
+
+        
         </>
 )
 }

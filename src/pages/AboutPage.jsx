@@ -1,4 +1,3 @@
-//AboutPage.jsx
 function AboutPage () {
     return (
     <div>

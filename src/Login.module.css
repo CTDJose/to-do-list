@@ -1,0 +1,13 @@
+.loginArea {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.loginLabelArea {
+    display: flex;
+    gap: 10px;
+}
+.loginButton {
+    width: 70px;
+    height: 30px;
+}
