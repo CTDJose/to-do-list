@@ -1,0 +1,19 @@
+.noBulletPoint {
+  list-style: none;
+  padding-left: 0;
+}
+.todoNCheckboxformat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    
+}
+input[type="checkbox"]:hover {
+ box-shadow:  5px 5px 20px var(--sliderShadow);
+}
+.todoNCheckboxformat span:hover {
+ text-shadow:  5px 5px 20px var(--sliderShadow);
+}
+.todoNCheckboxformat span {
+    cursor: pointer;
+}

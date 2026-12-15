@@ -1,4 +1,3 @@
-//Logoff.jsx
 import { useAuth } from '../contexts/AuthContext.jsx'
 import {useNavigate} from 'react-router';
 function Logoff() {

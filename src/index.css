@@ -1,0 +1,33 @@
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #A69CC9;
+  --text: #121416;
+  --cbBg: #bfc99c;
+  --sliderShadow: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #40396A;
+  --text: #f8fafc;
+  --cbBg: #636a39;
+  --sliderShadow: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme] {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+input[type="checkbox"] {
+  appearance: none;
+   width: 24px;
+   height: 24px;
+   border: 1px solid black;
+   border-radius: 5px;
+   background-color: transparent;
+}
+
+input[type="checkbox"]:checked{
+  background-color: var(--cbBg);
+}

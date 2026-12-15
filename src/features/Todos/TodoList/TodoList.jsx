@@ -1,7 +1,7 @@
-//TodoList.jsx
 import TodoListItem from './TodoListItem.jsx';
 import {useMemo} from 'react';
-function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter}) {
+import styles from '../../../Checkbox.module.css';
+function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter, onDeleteTodo}) {
     const filteredTodoList = useMemo(() => {
     
      
@@ -51,13 +51,14 @@ function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFi
     return filteredTodoList.todos.length === 0 ? (
     <p>{getEmptyMessage()}</p>
   ) : (
-    <ul>
+    <ul className={styles.noBulletPoint}>
       {filteredTodoList.todos.map((todo) => (
         <TodoListItem
           key={todo.id}
           todo={todo}
           onCompleteTodo={onCompleteTodo}
           onUpdateTodo={onUpdateTodo}
+          onDeleteTodo={onDeleteTodo}
         />
       ))}
     </ul>

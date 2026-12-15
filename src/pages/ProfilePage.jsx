@@ -1,4 +1,3 @@
-//ProfilePage.jsx
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext.jsx';
 
@@ -27,14 +26,20 @@ function ProfilePage() {
         });
 
         if (response.status === 401) {
-          throw new Error('Unauthorized');
+        setError('Your session has expired. Please log in again.');
+        return;
         }
 
         if (!response.ok) {
-          throw new Error('Failed to fetch todos');
+        throw new Error('Request failed');
         }
 
         const data = await response.json();
+
+        if (!Array.isArray(data.tasks)) {
+            throw new Error('Invalid response');
+        }
+
         const todos = data.tasks;
 
         setTotalTodos(todos.length);
@@ -48,7 +53,11 @@ function ProfilePage() {
         );
 
       } catch (err) {
-        setError(`Error loading statistics: ${err.message}`);
+      console.error('Profile statistics error:', err);
+
+      setError(
+        'Unable to load your statistics. Please check your connection and try again.'
+      );
       } finally {
         setLoading(false);
       }
@@ -71,7 +80,7 @@ function ProfilePage() {
       {loading ? (
         <p>Loading...</p>
       ) : error ? (
-        <p>{error}</p>
+        <p role="alert">{error}</p>
       ) : !token ? (
         <p>Log in to view your profile.</p>
       ) : (

@@ -1,6 +1,6 @@
-//Navigation.jsx
 import {NavLink} from 'react-router';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import styles from '../Navigation.module.css'
 
 const navLinkStyle = ({isActive}) => (
      isActive ? (
@@ -15,28 +15,28 @@ const navLinkStyle = ({isActive}) => (
 function Navigation() {
     const {isAuthenticated} = useAuth();
     return(
-        <nav>
-            <ul style={{listStyle: 'none', display: 'flex', gap: '1rem', padding: 0}} >
+        <nav className={styles.classname}>
+            <ul className={styles.formatOfNav}>
                 <li>
-                    <NavLink to="/about" style={navLinkStyle}>About</NavLink>
+                    <NavLink to="/about" style={navLinkStyle} className={`${styles.boxNavLinkBorder} ${styles.navigationLinkColorStyle}`}>About</NavLink>
                 </li>
 
 
                 {isAuthenticated && (
                        <>
                        <li>
-                    <NavLink to ="/todos" style={navLinkStyle}>Todos</NavLink>
+                    <NavLink to ="/todos" style={navLinkStyle}  className={`${styles.boxNavLinkBorder} ${styles.navigationLinkColorStyle}`}>Todos</NavLink>
                        </li>
 
                         <li>
-                    <NavLink to ="/profile" style={navLinkStyle}>Profile</NavLink>
+                    <NavLink to ="/profile" style={navLinkStyle} className={`${styles.boxNavLinkBorder} ${styles.navigationLinkColorStyle}`}>Profile</NavLink>
                        </li>
                        </>
                 )}
 
                 {!isAuthenticated && (
                     <li>
-                        <NavLink to="/login" style={navLinkStyle}>Login</NavLink>
+                        <NavLink to="/login" style={navLinkStyle} className={`${styles.boxNavLinkBorder} ${styles.navigationLinkColorStyle}`}>Login</NavLink>
                     </li>
                 )}
                 
