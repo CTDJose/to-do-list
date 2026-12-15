@@ -1,3 +1,4 @@
+//TodosPage.jsx
 import { useSearchParams } from 'react-router';
 
 import { useReducer, useEffect, useCallback, useState } from 'react';
@@ -472,6 +473,7 @@ async function completeTodo(id) {
 
             <button
               type="button"
+              className="btn btn-secondary"
               onClick={() =>
                 dispatch({
                   type: TODO_ACTIONS.CLEAR_ERROR,
@@ -489,6 +491,7 @@ async function completeTodo(id) {
 
             <button
               type="button"
+              className="btn btn-secondary"
               onClick={() =>
                 dispatch({
                   type: TODO_ACTIONS.CLEAR_ERROR,
@@ -500,6 +503,7 @@ async function completeTodo(id) {
 
             <button
               type="button"
+              className="btn btn-outline"
               onClick={() =>
                 dispatch({
                   type: TODO_ACTIONS.RESET_FILTERS,
@@ -565,6 +569,7 @@ async function completeTodo(id) {
       <div>
         <button
           type="button"
+          className="btn btn-outline"
           onClick={() => handlePageChange(page - 1)}
           disabled={page === 0 || isTodoListLoading}
         >
@@ -575,6 +580,7 @@ async function completeTodo(id) {
 
         <button
           type="button"
+          className="btn btn-outline"
           onClick={() => handlePageChange(page + 1)}
           disabled={!hasNextPage || isTodoListLoading}
         >

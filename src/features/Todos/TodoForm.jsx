@@ -1,3 +1,4 @@
+//TodoForm.jsx
 import { useRef, useState } from 'react';
 import TextInputWithLabel from '../../shared/TextInputWithLabel.jsx';
 import { isValidTodoTitle } from '../../utils/todoValidation';
@@ -49,8 +50,9 @@ function TodoForm({ onAddTodo }) {
 
       <button
         type="submit"
+        className="btn btn-primary"
         disabled={!isValidTodoTitle(workingTodoTitle)}
-      >
+       >
         Add Todo
       </button>
     </form>

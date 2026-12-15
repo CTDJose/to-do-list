@@ -1,3 +1,4 @@
+
 import { useSearchParams } from "react-router";
 
 const VALID_STATUSES = ["all", "active", "completed"];
@@ -11,7 +12,7 @@ function StatusFilter() {
     ? requestedStatus
     : "all";
 
-  const handleStatusChange = (status) => {
+  function handleStatusChange(status) {
     if (!VALID_STATUSES.includes(status)) {
       return;
     }
@@ -24,7 +25,6 @@ function StatusFilter() {
       nextParams.set("status", status);
     }
 
-    // Reset pagination when filter changes.
     nextParams.set("page", "0");
 
     if (!nextParams.has("limit")) {
@@ -32,7 +32,7 @@ function StatusFilter() {
     }
 
     setSearchParams(nextParams);
-  };
+  }
 
   return (
     <div>
@@ -43,7 +43,9 @@ function StatusFilter() {
       <select
         id="statusFilter"
         value={currentStatus}
-        onChange={(event) => handleStatusChange(event.target.value)}
+        onChange={(event) =>
+          handleStatusChange(event.target.value)
+        }
       >
         <option value="all">All Todos</option>
         <option value="active">Active Todos</option>

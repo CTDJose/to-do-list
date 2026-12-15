@@ -1,3 +1,4 @@
+/*Header.module.css*/
 .classname{
    color: var(--text);
    font-size: 40px;
@@ -35,4 +36,49 @@
 }
 .buttonTrackFormat:hover {
     box-shadow:  5px 5px 20px var(--sliderShadow);
+}
+
+
+/* Tablet responsive layout */
+@media screen and (max-width: 1024px) {
+    .classname {
+        font-size: 32px;
+    }
+
+    .headerFormat {
+        gap: 15px;
+    }
+}
+
+/* Mobile responsive layout */
+@media screen and (max-width: 768px) {
+    .headerFormat {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .classname {
+        font-size: 26px;
+    }
+}
+
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+    .classname {
+        font-size: 22px;
+    }
+
+    .buttonTrackFormat {
+        width: 45px;
+        height: 27px;
+    }
+
+    .buttonThumb {
+        width: 19px;
+        height: 19px;
+    }
 }
